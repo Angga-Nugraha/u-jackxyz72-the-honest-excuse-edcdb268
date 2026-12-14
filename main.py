@@ -10,7 +10,11 @@ EXCUSE = (
 
 def excuse() -> str:
     """Return the winning excuse, guarding its exact 152-character form."""
+    assert isinstance(EXCUSE, str), "excuse must be text"
     assert len(EXCUSE) == 152, f"excuse drifted: {len(EXCUSE)} chars"
+    assert EXCUSE == EXCUSE.strip(), "excuse must not have outer whitespace"
+    assert "\n" not in EXCUSE and "  " not in EXCUSE, "excuse must be one clean line"
+    assert EXCUSE.endswith("."), "excuse must end with a full stop"
     return EXCUSE
 
 
